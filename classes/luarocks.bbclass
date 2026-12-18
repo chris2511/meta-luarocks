@@ -36,6 +36,8 @@ EOF
   export LUA_SYSROOT="${RECIPE_SYSROOT};${RECIPE_SYSROOT_NATIVE}"
 }
 
+# Start each compile with an empty rocks tree, so stale LuaRocks locks or manifests from aborted runs are not reused
+do_compile[cleandirs] = "${WORKDIR}/rockinst"
 do_compile() {
   export LUA_VERSION="${LUA_VERSION}"
   export LUAROCKS_CONFIG=${WORKDIR}/luarocks.config
