@@ -42,6 +42,9 @@ do_compile() {
   export LUA_VERSION="${LUA_VERSION}"
   export LUAROCKS_CONFIG=${WORKDIR}/luarocks.config
   export LUA_SYSROOT="${RECIPE_SYSROOT};${RECIPE_SYSROOT_NATIVE}"
+  # LuaRocks copies built modules into ${S}; keep "./?.so" out of the search path, otherwise a module from a
+  # previous run gets loaded and then overwritten while mapped, which crashes luarocks (SIGSEGV/SIGBUS)
+  export LUA_CPATH="${STAGING_LIBDIR_NATIVE}/lua/${LUA_VERSION}/?.so"
 
   ${STAGING_BINDIR_NATIVE}/lua ${STAGING_BINDIR_NATIVE}/luarocks --only-sources= make --deps-mode=none --no-manifest --verify ${LUAROCKS_ROCKSPEC}
 }
