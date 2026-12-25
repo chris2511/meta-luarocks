@@ -6,15 +6,15 @@
             "git-remote": {
                 "uri": "https://git.openembedded.org/bitbake",
                 "branch": "master",
-                "rev": "master"
+                "rev": "yocto-6.0"
             },
             "path": "bitbake"
         },
         "openembedded-core": {
             "git-remote": {
                 "uri": "https://github.com/openembedded/openembedded-core.git",
-                "branch": "master",
-                "rev": "master"
+                "branch": "wrynose",
+                "rev": "wrynose"
             },
             "path": "openembedded-core"
         },
@@ -25,14 +25,14 @@
         },
         "meta-openembedded": {
             "git-remote": {
-                "branch": "master",
                 "describe": "",
                 "remotes": {
                     "origin": {
                         "uri": "https://github.com/openembedded/meta-openembedded.git"
                     }
                 },
-                "rev": "master"
+                "branch": "wrynose",
+                "rev": "wrynose"
             },
             "path": "meta-openembedded"
         }
@@ -46,6 +46,7 @@
                     "meta-openembedded/meta-networking",
                     "meta-openembedded/meta-python",
                     "meta-openembedded/meta-multimedia",
+                    "meta-openembedded/meta-webserver",
                     "meta-luarocks"
                 ],
                 "configurations": [
